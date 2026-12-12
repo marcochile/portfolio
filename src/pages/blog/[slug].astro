@@ -1,0 +1,33 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+import IconArrowLeft from "@/assets/icons/arrowleft.svg";
+import SubHeading from "@/components/SubHeading.astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout>
+  <a
+    href="/blog"
+    class="mb-4 flex items-center text-xl font-bold text-yellow-400 underline"
+  >
+    <IconArrowLeft />
+    <span>Atras</span>
+  </a>
+  <SubHeading>{post.data.title}</SubHeading>
+  <article class="prose prose-invert mx-auto">
+    <Content />
+  </article>
+</BlogLayout>

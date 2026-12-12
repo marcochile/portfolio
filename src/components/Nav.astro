@@ -1,0 +1,50 @@
+---
+import Link from "./Link.astro";
+
+const linksHero = [
+  {
+    href: "#projects",
+    text: "Proyectos",
+  },
+  {
+    href: "#skills",
+    text: "Skills",
+  },
+  {
+    href: "#contact",
+    text: "Contactame",
+  },
+];
+
+const links = [
+  {
+    href: "/",
+    text: "Inicio",
+  },
+  {
+    href: "/blog",
+    text: "Blog",
+  },
+];
+
+const { isLinksHero = true } = Astro.props;
+---
+
+<nav class="ml-0 flex w-full justify-between">
+  {isLinksHero && (
+    <ul class="flex items-center gap-4">
+      {linksHero.map(({ href, text }) => (
+        <li>
+          <a href={href}>{text}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+  <ul class="flex items-center gap-4">
+    {links.map(({ href, text }) => (
+      <li>
+        <Link href={href} text={text} />
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,18 @@
+---
+import Contact from "@/components/Contact.astro";
+import Hero from "@/components/Hero.astro";
+import Nav from "@/components/Nav.astro";
+import Projects from "@/components/Projects.astro";
+import Skills from "@/components/Skills.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <Fragment slot="header">
+    <Nav />
+  </Fragment>
+  <Hero />
+  <Projects />
+  <Skills />
+  <Contact />
+</BaseLayout>

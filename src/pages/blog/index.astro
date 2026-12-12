@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("posts");
+console.log(posts);
+
+import SubHeading from "@/components/SubHeading.astro";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout>
+  <SubHeading>Articulos y tutoriales</SubHeading>
+  <ul>
+    {posts.map((p) => (
+      <li>
+        <a href={`/blog/${p.id}`} class="text-emerald-400 underline">
+          {p.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</BlogLayout>

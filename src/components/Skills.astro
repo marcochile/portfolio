@@ -1,0 +1,48 @@
+---
+import IconAstro from "@/assets/icons/astro.svg";
+import IconCss from "@/assets/icons/css.svg";
+import IconHtml from "@/assets/icons/html.svg";
+import IconJs from "@/assets/icons/js.svg";
+import IconTailwindCss from "@/assets/icons/tailwindcss.svg";
+
+import Container from "./Container.astro";
+import Section from "./Section.astro";
+import SubHeading from "./SubHeading.astro";
+
+const skills = [
+  {
+    text: "Html5",
+    Icon: IconHtml,
+  },
+  {
+    text: "Css3",
+    Icon: IconCss,
+  },
+  {
+    text: "JavaScript",
+    Icon: IconJs,
+  },
+  {
+    text: "Astro",
+    Icon: IconAstro,
+  },
+  {
+    text: "TailwindCss",
+    Icon: IconTailwindCss,
+  },
+];
+---
+
+<Section id="skills">
+  <Container>
+    <SubHeading>Skills</SubHeading>
+    <ul class="flex gap-4">
+      {skills.map(({ text, Icon }) => (
+        <li class="flex flex-col items-center justify-center gap-1">
+          <Icon class="size-14 p-2" />
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Section>

@@ -1,0 +1,50 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+
+import IconCode from "@/assets/icons/code.svg";
+import Container from "@/components/Container.astro";
+import Footer from "@/components/Footer.astro";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-plus-jakarta-sans" />
+    <Font cssVariable="--font-inter" />
+    <title>Astro</title>
+    <ClientRouter />
+  </head>
+  <body class="font-base bg-stone-800 bg-linear-to-r from-stone-800/10 to-stone-500/20 text-stone-200">
+    <header class="py-6">
+      <Container className="flex items-center justify-between gap-4">
+        <a
+          href="/"
+          class="grid size-9 place-items-center rounded-full bg-linear-to-r from-emerald-400 to-yellow-400 text-stone-800"
+        >
+          <IconCode class="size-6" />
+          <span class="sr-only">Marco</span>
+        </a>
+        <slot name="header" />
+      </Container>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  body {
+    display: grid;
+    min-height: 100svh;
+    grid-template-rows: auto 1fr auto;
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import projects from "@/data/projects";
+
+import Card from "./Card.astro";
+import Container from "./Container.astro";
+import Section from "./Section.astro";
+import SubHeading from "./SubHeading.astro";
+---
+
+<Section id="projects">
+  <Container>
+    <SubHeading>Proyectos</SubHeading>
+    <div class="projects">
+      {projects.map((project) => (
+        <Card project={project} />
+      ))}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .projects {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+</style>

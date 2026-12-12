@@ -1,0 +1,17 @@
+{
+  "printWidth": 80,
+  "sortTailwindcss": true,
+  "embeddedLanguageFormatting": "auto",
+  "sortImports": {
+    "internalPattern": ["~/", "@/"]
+  },
+  "ignorePatterns": ["dist/", "node_modules/", ".astro/"],
+  "overrides": [
+    {
+      "files": ["*.astro"],
+      "options": {
+        "astro": true
+      }
+    }
+  ]
+}

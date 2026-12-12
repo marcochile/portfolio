@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-heading: var(--font-plus-jakarta-sans);
+  --font-base: var(--font-inter);
+}
+
+@layer base {
+  .prose {
+    --tw-prose-invert-body: var(--color-zinc-300);
+    --tw-prose-invert-headings: var(--color-zinc-100);
+    --tw-prose-invert-lead: var(--color-zinc-400);
+    --tw-prose-invert-links: var(--color-emerald-400);
+    --tw-prose-invert-bold: var(--color-white);
+    --tw-prose-invert-counters: var(--color-zinc-400);
+    --tw-prose-invert-bullets: var(--color-zinc-600);
+    --tw-prose-invert-hr: var(--color-zinc-800);
+    --tw-prose-invert-quotes: var(--color-zinc-200);
+    --tw-prose-invert-quote-borders: var(--color-zinc-700);
+    --tw-prose-invert-code: var(--color-amber-300);
+    --tw-prose-invert-pre-code: var(--color-zinc-200);
+    --tw-prose-invert-pre-bg: var(--color-zinc-900);
+  }
+}
+
+:root {
+  --space-3xs: clamp(0.3125rem, 0.3125rem + 0vw, 0.3125rem);
+  --space-2xs: clamp(0.5625rem, 0.5369rem + 0.1136vw, 0.625rem);
+  --space-xs: clamp(0.875rem, 0.8494rem + 0.1136vw, 0.9375rem);
+  --space-s: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --space-m: clamp(1.6875rem, 1.6108rem + 0.3409vw, 1.875rem);
+  --space-l: clamp(2.25rem, 2.1477rem + 0.4545vw, 2.5rem);
+  --space-xl: clamp(3.375rem, 3.2216rem + 0.6818vw, 3.75rem);
+  --space-2xl: clamp(4.5rem, 4.2955rem + 0.9091vw, 5rem);
+  --space-3xl: clamp(6.75rem, 6.4432rem + 1.3636vw, 7.5rem);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* .sr-only:focus { */
+/*   position: static; */
+/*   width: auto; */
+/*   height: auto; */
+/*   padding: inherit; */
+/*   margin: inherit; */
+/*   overflow: visible; */
+/*   clip-path: none; */
+/*   white-space: normal; */
+/* } */

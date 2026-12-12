@@ -1,0 +1,7 @@
+---
+const { className = "", ...rest } = Astro.props;
+---
+
+<section class={`pt-12 ${className}`} {...rest}>
+  <slot />
+</section>

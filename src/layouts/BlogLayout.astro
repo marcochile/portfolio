@@ -1,0 +1,14 @@
+---
+import Container from "@/components/Container.astro";
+import Nav from "@/components/Nav.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <Fragment slot="header">
+    <Nav isLinksHero={false} />
+  </Fragment>
+  <Container>
+    <slot />
+  </Container>
+</BaseLayout>

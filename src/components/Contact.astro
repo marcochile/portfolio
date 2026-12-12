@@ -1,0 +1,63 @@
+---
+import Container from "./Container.astro";
+import Section from "./Section.astro";
+import SubHeading from "./SubHeading.astro";
+---
+
+<Section id="contact">
+  <Container>
+    <SubHeading>Contactame</SubHeading>
+    <form class="mx-auto mt-8">
+      <div>
+        <label for="name">Nombre</label>
+        <input type="text" id="name" />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" />
+      </div>
+      <div>
+        <label for="message">Mensaje</label>
+        <textarea name="message" id="message"></textarea>
+      </div>
+      <div class="cta">
+        <button type="submit">Enviar</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </Container>
+</Section>
+
+<style>
+  form {
+    width: min(100%, 35rem);
+    display: grid;
+    gap: 0.8rem;
+
+    input,
+    textarea {
+      border: 1px solid gray;
+    }
+
+    input {
+      padding: 0.3rem;
+    }
+
+    button {
+      background-color: goldenrod;
+      color: black;
+      padding: 0.5rem;
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

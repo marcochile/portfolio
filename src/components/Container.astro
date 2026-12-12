@@ -1,0 +1,15 @@
+---
+const { className = "" } = Astro.props;
+---
+
+<div class={`container ${className}`}>
+  <slot />
+</div>
+
+<style>
+  .container {
+    margin-inline: auto;
+    width: min(100%, 60rem);
+    padding-inline: var(--space-m);
+  }
+</style>
