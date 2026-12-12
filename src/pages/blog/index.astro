@@ -16,6 +16,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
         <a href={`/blog/${p.id}`} class="text-emerald-400 underline">
           {p.data.title}
         </a>
+        <p>{p.data.description}</p>
       </li>
     ))}
   </ul>
